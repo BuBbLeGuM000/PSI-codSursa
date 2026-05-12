@@ -2,6 +2,10 @@ package ro.uaic.feaa.psi.sgsm.model.entities;
 
 import javax.persistence.Entity;
 import javax.persistence.ManyToOne;
+import java.util.List;
+import java.util.LinkedList;
+import javax.persistence.OneToMany;
+import javax.persistence.CascadeType;
 
 @Entity
 public class Receptie extends Document{
@@ -11,7 +15,16 @@ public class Receptie extends Document{
 	Gestiune gestiune;
 	
 	Boolean facturaPrimita;
-	
+	@OneToMany(mappedBy = "document", cascade = CascadeType.ALL)
+	private List<LinieDocument> liniiDocument = new LinkedList<>();
+
+	public List<LinieDocument> getLiniiDocument() {
+		return liniiDocument;
+	}
+
+	public void setLiniiDocument(List<LinieDocument> liniiDocument) {
+		this.liniiDocument = liniiDocument;
+	}
 	public DocInsotitor getDocInsotitor() {
 		return docInsotitor;
 	}

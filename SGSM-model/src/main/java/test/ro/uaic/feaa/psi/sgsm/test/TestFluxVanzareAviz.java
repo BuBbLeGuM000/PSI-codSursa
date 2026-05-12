@@ -106,7 +106,7 @@ public class TestFluxVanzareAviz {
 
             DocumentRepository docRepo = new DocumentRepository();
             docRepo.beginTransaction();
-            comanda = docRepo.saveDocument(comanda);
+            comanda = (Comanda) docRepo.saveDocument(comanda);
             docRepo.commitTransaction();
 
             System.out.println("  ✓ Comandă creată cu ID: " + comanda.getId());

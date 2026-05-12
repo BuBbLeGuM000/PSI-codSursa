@@ -2,16 +2,15 @@ package ro.uaic.feaa.psi.sgsm.model.repository;
 
 import ro.uaic.feaa.psi.sgsm.model.entities.*;
 import javax.persistence.Query;
+import java.util.Date;
 import java.util.List;
 
 /**
- * Repository pentru entități de tip Document și subclasele acesteia (Aviz, Comanda, etc.).
- *
+ * Repository pentru entități de tip Document și sub-clasele acesteia (Aviz, Comanda etc.).
  * Extinde AbstractRepository și adaugă metode specifice documentelor:
  * - saveDocument(): INSERT sau UPDATE în funcție de prezența ID-ului
  * - findComenziByClient(): interogări pe bază de client
  * - findAvizeByComanda(): interogări pe bază de comandă
- *
  * Design Pattern: Repository Pattern
  * - Oferă o interfață high-level pentru operații cu documente
  * - Ascunde detaliile JPA/SQL de clienți
@@ -24,13 +23,10 @@ public class DocumentRepository extends AbstractRepository {
 
 	/**
 	 * Salvează un document (INSERT sau UPDATE după caz).
-	 *
 	 * Logică internă:
 	 * - Dacă document.getId() == null → este document NOU → INSERT (create)
 	 * - Dacă document.getId() != null → este document EXISTENT → UPDATE (update)
-	 *
-	 * Aceasta metoda delegă spre create() sau update() din superclasă.
-	 *
+	 * Aceasta metoda delegă spre create() sau update() din super-clasă.
 	 * IMPORTANT: Această metodă NU gestionează tranzacția!
 	 * Clientul (Controller) trebuie să apeleze:
 	 * <pre>
@@ -43,7 +39,7 @@ public class DocumentRepository extends AbstractRepository {
 	 *   }
 	 * </pre>
 	 *
-	 * @param document documentul de salvat (Aviz, Comanda, FacturaDeAvans, etc.)
+	 * @param document documentul de salvat (Aviz, Comanda, FacturaDeAvans etc.)
 	 * @return documentul salvat cu ID alocat (în caz de INSERT)
 	 */
 	public Document saveDocument(Document document) {
@@ -59,15 +55,13 @@ public class DocumentRepository extends AbstractRepository {
 
 	/**
 	 * Găsește toate comenzile unui anumit client.
-	 *
 	 * Query JPA-QL:
 	 * SELECT c FROM Comanda c WHERE c.client.id = :idClient
-	 *
 	 * Utilizare în Controller:
 	 * <pre>
 	 *   List<Comanda> comenzi = docRepo.findComenziByClient(123L);
 	 *   for (Comanda c : comenzi) {
-	 *       System.out.println(c.getNumarDocument() + ": " + c.getCantitate());
+	 *       System.out.println(c.getNumărDocument() + ": " + c.getCantitate());
 	 *   }
 	 * </pre>
 	 *
@@ -87,10 +81,8 @@ public class DocumentRepository extends AbstractRepository {
 
 	/**
 	 * Găsește toate avizele unei anumite comenzi.
-	 *
 	 * Query JPA-QL:
 	 * SELECT a FROM Aviz a WHERE a.comanda.id = :idComanda
-	 *
 	 * Utilizare:
 	 * <pre>
 	 *   List<Aviz> avize = docRepo.findAvizeByComanda(456L);
@@ -99,7 +91,6 @@ public class DocumentRepository extends AbstractRepository {
 	 *       totalLivrat += av.getNet();
 	 *   }
 	 * </pre>
-	 *
 	 * @param idComanda ID-ul comenzii
 	 * @return listă de avize emise pe baza acestei comenzi
 	 */
@@ -158,5 +149,11 @@ public class DocumentRepository extends AbstractRepository {
 		@SuppressWarnings("unchecked")
 		List<Aviz> result = query.getResultList();
 		return result;
+	}
+	public List<Aviz> findAvizeByPeriod(Date dataPornire, Date dataSfarsit) {
+		Query query = em.createQuery("SELECT a FROM Aviz a WHERE a.dataExpedierii BETWEEN :start AND :end ORDER BY a.dataExpedierii DESC");
+		query.setParameter("start", dataPornire);
+		query.setParameter("end", dataSfarsit);
+		return query.getResultList();
 	}
 }

@@ -208,4 +208,46 @@ public class MasterRepository extends AbstractRepository {
 	public void deleteProdus(Produs produs) {
 		this.delete(produs);
 	}
+	// ================= METODE PENTRU RESTUL NOMENCLATOARELOR =================
+
+	public List<BunMaterial> findBunuriMaterialeAll() {
+		return em.createQuery("SELECT b FROM BunMaterial b", BunMaterial.class).getResultList();
+	}
+
+	public void addBunMaterial(BunMaterial bun) {
+		this.create(bun);
+	}
+
+	public List<Furnizor> findFurnizoriAll() {
+		return em.createQuery("SELECT f FROM Furnizor f", Furnizor.class).getResultList();
+	}
+
+	public List<Furnizor> findFurnizoriAllLight() {
+		// Necesită un constructor specific în clasa Furnizor
+		return em.createQuery("SELECT new ro.uaic.feaa.psi.sgsm.model.entities.Furnizor(f.id, f.cod, f.nume, f.adresa, f.CUI, f.banca, f.contBancar) FROM Furnizor f", Furnizor.class).getResultList();
+	}
+
+	public void addFurnizor(Furnizor f) {
+		this.create(f);
+	}
+
+	public List<Localitate> findLocalitatiAll() {
+		return em.createQuery("SELECT l FROM Localitate l", Localitate.class).getResultList();
+	}
+
+	public void addLocalitate(Localitate l) {
+		this.create(l);
+	}
+
+	public void deleteLocalitate(Localitate l) {
+		this.delete(l);
+	}
+
+	public List<Gestiune> findGestiuniAll() {
+		return em.createQuery("SELECT g FROM Gestiune g", Gestiune.class).getResultList();
+	}
+
+	public void addGestiune(Gestiune g) {
+		this.create(g);
+	}
 }

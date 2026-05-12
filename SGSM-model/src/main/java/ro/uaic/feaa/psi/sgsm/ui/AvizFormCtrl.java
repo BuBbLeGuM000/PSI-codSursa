@@ -250,7 +250,7 @@ public class AvizFormCtrl {
             }
 
             // ===== PASO 3: SALVARE AVIZ (INSERT sau UPDATE) =====
-            aviz = formData.getDocRepo().saveDocument(aviz);
+            aviz = (Aviz) formData.getDocRepo().saveDocument(aviz);
 
             // ===== PASO 4: SCĂDERE STOC DIN PRODUS =====
             Double stocNou = produs.getStocDisponibil() - aviz.getNet();
